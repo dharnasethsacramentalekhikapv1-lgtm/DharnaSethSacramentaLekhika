@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharna Seth | SacramentaLekhika — Sacred Lekh By SacramentaLekhika</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            void: '#2a1224',
+            surface: '#3d1b35',
+            surfaceLight: '#4f2445',
+            magentaGlow: '#f0abfc',
+            pinkAccent: '#f9a8d4',
+            roseHighlight: '#fda4af',
+            ink: '#fff5fa',
+            muted: '#f5d0e6'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #2a1224;
+      color: #fff5fa;
+      overflow-x: hidden;
+    }
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(135px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glass-card {
+      background: rgba(61, 27, 53, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(249, 168, 212, 0.32);
+    }
+    .subtle-3d {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .subtle-3d:hover {
+      transform: translateY(-4px);
+      border-color: rgba(240, 171, 252, 0.65);
+      box-shadow: 0 18px 38px -14px rgba(244, 114, 182, 0.38);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #fbcfe8 45%, #f0abfc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .literary-italic-bold {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .quote-pill.active-quote {
+      background: linear-gradient(135deg, rgba(240, 171, 252, 0.32), rgba(249, 168, 212, 0.32));
+      border-color: rgba(240, 171, 252, 0.75);
+      box-shadow: 0 8px 24px -8px rgba(240, 171, 252, 0.45);
+    }
+    .choice-chip input:checked + span {
+      background: linear-gradient(135deg, rgba(240, 171, 252, 0.38), rgba(249, 168, 212, 0.38));
+      border-color: #f0abfc;
+      color: #ffffff;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .tm-ring-spin {
+      animation: spinSlow 28s linear infinite;
+      transform-origin: center;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #2a1224; }
+    ::-webkit-scrollbar-thumb { background: #7a2963; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ec4899; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pink-400 selection:text-white">
+
+  <!-- Ambient Light Magenta + Pink Glow Orbs -->
+  <div class="ambient-orb w-[500px] h-[500px] bg-fuchsia-400/30 -top-24 -left-24"></div>
+  <div class="ambient-orb w-[520px] h-[520px] bg-pink-400/25 top-[35%] -right-32"></div>
+  <div class="ambient-orb w-[440px] h-[440px] bg-rose-300/25 bottom-10 left-[15%]"></div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 glass-card border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Trademark Brand Logo -->
+      <button type="button" onclick="scrollToSection('about')" class="flex items-center gap-3 group text-left cursor-pointer">
+        <div class="w-12 h-12 rounded-full bg-[#332f33] flex items-center justify-center shadow-lg shadow-pink-900/50 border border-rose-300/50 relative overflow-hidden group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 120" class="w-11 h-11">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="2 3.5" class="tm-ring-spin" />
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#fda4af" stroke-width="1.2" stroke-dasharray="1 4" opacity="0.75" />
+            <text x="60" y="64" text-anchor="middle" fill="#fb7185" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="13.5">SacramentaLekhika</text>
+          </svg>
+        </div>
+        <div>
+          <span class="literary-italic-bold text-2xl sm:text-[26px] tracking-wide text-white block leading-none">Dharna Seth</span>
+          <span class="text-[11px] tracking-[0.16em] text-pink-200 font-bold italic">SacramentaLekhika™</span>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold italic text-muted">
+        <button type="button" onclick="scrollToSection('about')" class="hover:text-pink-200 transition-colors cursor-pointer">Author</button>
+        <button type="button" onclick="scrollToSection('offerings')" class="hover:text-pink-200 transition-colors cursor-pointer">Services</button>
+        <button type="button" onclick="scrollToSection('services')" class="hover:text-pink-200 transition-colors cursor-pointer">Bundles & Fees</button>
+        <button type="button" onclick="scrollToSection('anthology')" class="hover:text-pink-200 transition-colors cursor-pointer">Writing Samples</button>
+        <button type="button" onclick="openWhatsAppDirect()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366]/25 hover:bg-[#25D366]/40 border border-[#25D366]/65 text-white font-bold italic transition-all active:scale-95 cursor-pointer">
+          <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          <span>WhatsApp</span>
+        </button>
+        <button type="button" onclick="scrollToSection('commission')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-fuchsia-400 to-pink-400 hover:from-fuchsia-300 hover:to-pink-300 text-void font-bold italic shadow-lg shadow-pink-900/30 transition-all active:scale-95 cursor-pointer">Connect Us</button>
+      </nav>
+
+      <button type="button" onclick="openWhatsAppDirect()" class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#25D366] text-xs font-bold italic text-black active:scale-95 transition-transform cursor-pointer">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="about" class="relative z-10 pt-14 pb-20 sm:pt-20 sm:pb-28 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pink-900/75 border border-pink-300/45 text-xs sm:text-sm font-bold italic text-pink-100 shadow-md shadow-pink-950/40">
+          <span class="w-2 h-2 rounded-full bg-fuchsia-300 animate-pulse"></span>
+          <span>Sacred Lekh By SacramentaLekhika • 🖊️💜🪯👑🧿</span>
+        </div>
+
+        <h1 class="literary-italic-bold text-4xl sm:text-6xl lg:text-[62px] leading-[1.07] tracking-tight text-white">
+          <span class="gradient-text">(Ink of Unsaid emotions)</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-pink-50 leading-relaxed max-w-2xl font-bold italic">
+          “Creating content requires a writer to befriend emotions, thoughts, paper, pen, ink, the alphabet, grammar, and lyrics. It means understanding, learning, listening, decoding, and reading the human perspective behind every project. So we are open for new projects.”
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 text-sm font-bold italic text-pink-100">
+          <span>Dharna Seth</span>
+          <span>•</span>
+          <span class="text-fuchsia-200">SacramentaLekhika™</span>
+          <span>🖊️💜🪯👑🧿</span>
+        </div>
+
+        <!-- Highlighted Tagline Banner -->
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-fuchsia-400/25 via-pink-400/25 to-rose-400/20 border border-pink-300/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="literary-italic-bold text-xl sm:text-2xl text-white">
+            “Looking for unique and error free contents, connect us.”
+          </p>
+          <button type="button" onclick="openWhatsAppDirect('Hello Dharna Seth (SacramentaLekhika), looking for unique and error free contents.')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black text-xs font-bold italic transition-all active:scale-95 shadow-lg cursor-pointer">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+            <span>Connect on WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <button type="button" onclick="scrollToSection('anthology')" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-400 to-pink-400 hover:from-fuchsia-300 hover:to-pink-300 text-void font-bold italic text-sm shadow-xl shadow-pink-900/35 transition-all active:scale-95 cursor-pointer">
+            Read Writing Samples
+          </button>
+          <button type="button" onclick="scrollToSection('services')" class="px-7 py-3.5 rounded-xl glass-card hover:border-pink-300/65 text-white font-bold italic text-sm transition-all active:scale-95 cursor-pointer">
+            Customize Bundle & Fees
+          </button>
+        </div>
+      </div>
+
+      <!-- Trademark Emblem & Interactive Reflections Card -->
+      <div class="lg:col-span-5">
+        <div id="manifestoCard" class="subtle-3d glass-card rounded-3xl p-7 sm:p-8 relative overflow-hidden shadow-2xl shadow-pink-950/50">
+          <div class="absolute top-0 right-0 w-44 h-44 bg-fuchsia-300/25 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+          <div class="space-y-5">
+            <!-- Official Trademark Visual Emblem -->
+            <div class="flex flex-col items-center justify-center py-4 px-3 rounded-2xl bg-[#343034] border border-rose-300/40 shadow-inner relative">
+              <span class="absolute top-2.5 right-3 text-[10px] uppercase tracking-widest text-rose-200/85 font-bold italic">Registered Trademark ™</span>
+              <svg viewBox="0 0 260 150" class="w-60 h-36">
+                <circle cx="130" cy="75" r="62" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="2.2 4.5" class="tm-ring-spin" />
+                <circle cx="130" cy="75" r="57" fill="none" stroke="#fda4af" stroke-width="1.6" stroke-dasharray="1.5 5" opacity="0.85" />
+                <circle cx="130" cy="75" r="66" fill="none" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="1 6" opacity="0.65" />
+                <text x="130" y="81" text-anchor="middle" fill="#fb7185" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="22" letter-spacing="0.5">SacramentaLekhika</text>
+              </svg>
+            </div>
+
+            <!-- Interactive Quote Display -->
+            <div id="quoteDisplayBox" class="min-h-[100px] flex flex-col justify-center transition-all duration-300">
+              <blockquote id="activeQuoteText" class="literary-italic-bold text-xl sm:text-2xl leading-snug text-white">
+                “Lucky are those who have ears to whisper their heart”
+              </blockquote>
+              <p class="mt-2 text-xs text-pink-200 font-bold italic">
+                — Dharna Seth • SacramentaLekhika
+              </p>
+            </div>
+
+            <!-- Clickable Quote Switcher Buttons -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="switchQuote(0)" id="qBtn0" class="quote-pill active-quote px-2.5 py-2 rounded-xl border border-pink-300/35 text-[11px] font-bold italic text-white transition-all cursor-pointer active:scale-95">
+                Whisper Heart
+              </button>
+              <button type="button" onclick="switchQuote(1)" id="qBtn1" class="quote-pill px-2.5 py-2 rounded-xl border border-pink-300/30 bg-void/55 text-[11px] font-bold italic text-pink-100 hover:text-white transition-all cursor-pointer active:scale-95">
+                Pure Soul
+              </button>
+              <button type="button" onclick="switchQuote(2)" id="qBtn2" class="quote-pill px-2.5 py-2 rounded-xl border border-pink-300/30 bg-void/55 text-[11px] font-bold italic text-pink-100 hover:text-white transition-all cursor-pointer active:scale-95">
+                Transparency
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-pink-200/25 flex items-center justify-between">
+              <div>
+                <p class="literary-italic-bold text-xl text-white">Dharna Seth</p>
+                <p class="text-xs text-pink-200 font-bold italic">SacramentaLekhika 🖊️💜🪯👑🧿</p>
+              </div>
+              <button type="button" onclick="openWhatsAppDirect()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366]/25 hover:bg-[#25D366]/40 border border-[#25D366]/55 text-[11px] text-white font-bold italic transition-all active:scale-95 cursor-pointer">
+                <svg class="w-3.5 h-3.5 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                <span>Chat Now</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing Samples Anthology -->
+  <section id="anthology" class="relative z-10 py-20 px-5 sm:px-8 border-t border-pink-300/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-fuchsia-200 font-bold italic">Click Any Sample to Read Full Lines</span>
+          <h2 class="literary-italic-bold text-4xl sm:text-5xl text-white mt-2">Curated Lekh Samples</h2>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-bold italic bg-gradient-to-r from-fuchsia-400 to-pink-400 text-void transition-all active:scale-95 cursor-pointer">All Works</button>
+          <button type="button" data-filter="brand" class="filter-btn px-4 py-2 rounded-full text-xs font-bold italic glass-card text-muted hover:text-white transition-all active:scale-95 cursor-pointer">Copy & Ad Lekh</button>
+          <button type="button" data-filter="editorial" class="filter-btn px-4 py-2 rounded-full text-xs font-bold italic glass-card text-muted hover:text-white transition-all active:scale-95 cursor-pointer">SEO & Editorial</button>
+          <button type="button" data-filter="poetry" class="filter-btn px-4 py-2 rounded-full text-xs font-bold italic glass-card text-muted hover:text-white transition-all active:scale-95 cursor-pointer">Creative Lekh</button>
+        </div>
+      </div>
+
+      <!-- Samples Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6" id="samplesGrid">
+        <!-- Sample 1 -->
+        <article onclick="openReader(0)" data-category="poetry" class="sample-card subtle-3d glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between text-xs text-pink-200 mb-4 font-bold italic">
+              <span class="px-2.5 py-1 rounded-md bg-pink-400/25 border border-pink-300/35">Creative Lekh • Genuine Bond</span>
+              <span>Click to Read</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“Understanding reflects the depth of a genuine bond”</h3>
+            <p class="text-sm text-muted italic leading-relaxed mb-6">
+              An intimate reflection on human connection, emotional depth, and unspoken empathy—authored by Dharna Seth.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between">
+            <span class="text-xs text-pink-200 font-bold italic">Dharna Seth • SacramentaLekhika</span>
+            <span class="text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
+              Read Sample <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Sample 2 -->
+        <article onclick="openReader(1)" data-category="editorial" class="sample-card subtle-3d glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between text-xs text-pink-200 mb-4 font-bold italic">
+              <span class="px-2.5 py-1 rounded-md bg-pink-400/25 border border-pink-300/35">Editorial & Life Philosophy</span>
+              <span>Click to Read</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“The grace of life lies in its way of revealing fruitful paths to cherish ahead”</h3>
+            <p class="text-sm text-muted italic leading-relaxed mb-6">
+              <em>Dharna Seth</em><br />
+              <em>SacramentaLekhika</em>
+            </p>
+          </div>
+          <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between">
+            <span class="text-xs text-pink-200 font-bold italic">Dharna Seth • SacramentaLekhika</span>
+            <span class="text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
+              Read Sample <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Sample 3 -->
+        <article onclick="openReader(2)" data-category="editorial" class="sample-card subtle-3d glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between text-xs text-pink-200 mb-4 font-bold italic">
+              <span class="px-2.5 py-1 rounded-md bg-pink-400/25 border border-pink-300/35">SEO & Editorial Reflection</span>
+              <span>Click to Read</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead”</h3>
+            <p class="text-sm text-muted italic leading-relaxed mb-6">
+              Grounded, resilient writing on strength, acceptance, and embracing tomorrow with grace.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between">
+            <span class="text-xs text-pink-200 font-bold italic">SacramentaLekhika</span>
+            <span class="text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
+              Read Sample <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Sample 4 -->
+        <article onclick="openReader(3)" data-category="brand" class="sample-card subtle-3d glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between text-xs text-pink-200 mb-4 font-bold italic">
+              <span class="px-2.5 py-1 rounded-md bg-pink-400/25 border border-pink-300/35">Copy & Brand Philosophy</span>
+              <span>Click to Read</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“The real luxury is having a heart like magical treasure box...”</h3>
+            <p class="text-sm text-muted italic leading-relaxed mb-6">
+              Filled with qualities like loyalty, empathy, love, devotion & respect for others—a signature luxury brand narrative.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between">
+            <span class="text-xs text-pink-200 font-bold italic">Dharna Seth • SacramentaLekhika</span>
+            <span class="text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
+              Read Sample <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Sample 5 -->
+        <article onclick="openReader(4)" data-category="brand" class="sample-card subtle-3d glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between text-xs text-pink-200 mb-4 font-bold italic">
+              <span class="px-2.5 py-1 rounded-md bg-pink-400/25 border border-pink-300/35">Branding Ad & Copy Lekh</span>
+              <span>4 min read</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mb-2.5">The Quiet Luxury of Heritage Lekh</h3>
+            <p class="text-sm text-muted italic leading-relaxed mb-6">
+              A founder story and flagship landing page narrative lekh for an artisanal Indian botanical label seeking international resonance.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between">
+            <span class="text-xs text-pink-200 font-bold italic">Dharna Seth • SacramentaLekhika</span>
+            <span class="text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
+              Read Excerpt <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Sample 6 -->
+        <article onclick="openReader(5)" data-category="editorial" class="sample-card subtle-3d glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between text-xs text-pink-200 mb-4 font-bold italic">
+              <span class="px-2.5 py-1 rounded-md bg-pink-400/25 border border-pink-300/35">SEO Article & Blog Lekh</span>
+              <span>6 min read</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mb-2.5">Monsoon Letters from Old Delhi</h3>
+            <p class="text-sm text-muted italic leading-relaxed mb-6">
+              A reflective long-form feature tracing memory, rain-washed courtyards, and the enduring intimacy of handwritten correspondence.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between">
+            <span class="text-xs text-pink-200 font-bold italic">Dharna Seth • SacramentaLekhika</span>
+            <span class="text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
+              Read Excerpt <span>→</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Services Directory -->
+  <section id="offerings" class="relative z-10 py-20 px-5 sm:px-8 border-t border-pink-300/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.22em] text-fuchsia-200 font-bold italic">Click Any Service to Inquire</span>
+        <h2 class="literary-italic-bold text-4xl sm:text-5xl text-white mt-2">Lekh & Designing Offered</h2>
+        <p class="text-sm sm:text-base text-muted mt-3 font-bold italic">
+          Looking for unique and error free contents, connect us.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div onclick="selectPackage('Copy Lekh Inquiry')" class="subtle-3d glass-card rounded-2xl p-6 space-y-3 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-fuchsia-400/25 border border-fuchsia-300/35 flex items-center justify-center text-fuchsia-200 font-bold italic">01</div>
+            <span class="text-xs text-pink-200 font-bold italic">Select →</span>
+          </div>
+          <h3 class="literary-italic-bold text-2xl text-white">Copy Lekh</h3>
+          <p class="text-sm text-muted italic leading-relaxed">
+            High-converting sales copy, landing pages, product descriptions, and persuasive brand messaging tailored to captivate your audience.
+          </p>
+        </div>
+
+        <div onclick="selectPackage('Creative Lekh Inquiry')" class="subtle-3d glass-card rounded-2xl p-6 space-y-3 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-pink-400/25 border border-pink-300/35 flex items-center justify-center text-pink-200 font-bold italic">02</div>
+            <span class="text-xs text-pink-200 font-bold italic">Select →</span>
+          </div>
+          <h3 class="literary-italic-bold text-2xl text-white">Creative Lekh</h3>
+          <p class="text-sm text-muted italic leading-relaxed">
+            Expressive bilingual storytelling, poetic scripts, brand narratives, and original literary pieces lekh in Dharna Seth's signature voice.
+          </p>
+        </div>
+
+        <div onclick="selectPackage('Branding Advertisement Lekh Inquiry')" class="subtle-3d glass-card rounded-2xl p-6 space-y-3 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-rose-400/25 border border-rose-300/35 flex items-center justify-center text-rose-200 font-bold italic">03</div>
+            <span class="text-xs text-pink-200 font-bold italic">Select →</span>
+          </div>
+          <h3 class="literary-italic-bold text-2xl text-white">Branding Advertisement Lekh</h3>
+          <p class="text-sm text-muted italic leading-relaxed">
+            Memorable ad campaigns, taglines, social media commercial scripts, and promotional storytelling built for maximum brand recall.
+          </p>
+        </div>
+
+        <div onclick="selectPackage('Website SEO Article & Blog Lekh Inquiry')" class="subtle-3d glass-card rounded-2xl p-6 space-y-3 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-fuchsia-400/25 border border-fuchsia-300/35 flex items-center justify-center text-fuchsia-200 font-bold italic">04</div>
+            <span class="text-xs text-pink-200 font-bold italic">Select →</span>
+          </div>
+          <h3 class="literary-italic-bold text-2xl text-white">Website SEO Article & Blog Lekh</h3>
+          <p class="text-sm text-muted italic leading-relaxed">
+            Well-researched, search-engine-optimized articles and editorial blogs that rank organically while keeping readers genuinely engaged.
+          </p>
+        </div>
+
+        <div onclick="selectPackage('Graphic Designing (Starting ₹10,000)')" class="subtle-3d glass-card rounded-2xl p-6 space-y-3 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-pink-400/25 border border-pink-300/35 flex items-center justify-center text-pink-200 font-bold italic">05</div>
+            <span class="text-xs text-pink-200 font-bold italic">Select →</span>
+          </div>
+          <h3 class="literary-italic-bold text-2xl text-white">Graphic Designing</h3>
+          <p class="text-sm text-muted italic leading-relaxed">
+            Aesthetic brand identities, social media creatives, promotional posters, and visual assets designed to complement your written narrative.
+          </p>
+        </div>
+
+        <div onclick="selectPackage('Website Designing (Starting ₹15,000)')" class="subtle-3d glass-card rounded-2xl p-6 space-y-3 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-rose-400/25 border border-rose-300/35 flex items-center justify-center text-rose-200 font-bold italic">06</div>
+            <span class="text-xs text-pink-200 font-bold italic">Select →</span>
+          </div>
+          <h3 class="literary-italic-bold text-2xl text-white">Web Designing</h3>
+          <p class="text-sm text-muted italic leading-relaxed">
+            Bespoke, responsive, and visually refined websites engineered with seamless user experience and compelling integrated copy.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lekh Fees & Interactive Choice Bundles -->
+  <section id="services" class="relative z-10 py-20 px-5 sm:px-8 border-t border-pink-300/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.22em] text-fuchsia-200 font-bold italic">Customize Your Bundle</span>
+        <h2 class="literary-italic-bold text-4xl sm:text-5xl text-white mt-2">Lekh Fees & Choice Bundles</h2>
+        <p class="text-sm sm:text-base text-muted mt-3 italic font-medium">
+          Select your preferred services below and connect directly via form or WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Bundle 1: Any Two Services from Lekh (₹5,000+) -->
+        <div class="subtle-3d glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-pink-200 font-bold italic">Starter Duo (Pick Any 2)</span>
+              <span id="duoCounter" class="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-400/25 border border-pink-300/35 text-pink-100 font-bold italic">2/2 Selected</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mt-1">Any Two Services from Lekh</h3>
+            <div class="mt-3 mb-4 flex items-baseline gap-1.5">
+              <span class="text-xs text-pink-100 font-bold italic">Starting at</span>
+              <span class="literary-italic-bold text-4xl text-white">₹5,000</span>
+            </div>
+            <p class="text-xs text-muted italic mb-3">Choose any 2 options below:</p>
+
+            <div class="space-y-2">
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="duo-check sr-only" value="Copy Lekh" checked onchange="limitDuoChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Copy Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="duo-check sr-only" value="Creative Content Lekh" checked onchange="limitDuoChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Creative Content Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="duo-check sr-only" value="Branding Advertisement Lekh" onchange="limitDuoChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Branding Advertisement Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="duo-check sr-only" value="Website SEO Article & Blog Lekh" onchange="limitDuoChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Website SEO Article & Blog Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" onclick="confirmDuoBundle()" class="mt-7 w-full py-3 rounded-xl glass-card hover:bg-pink-400/35 border-pink-200/45 text-sm font-bold italic text-white transition-all active:scale-95 cursor-pointer">
+            Book Selected 2 Lekh Services →
+          </button>
+        </div>
+
+        <!-- Bundle 2: Any Lekh + Graphic Designing (₹7k - ₹15k) -->
+        <div class="subtle-3d glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-fuchsia-200 font-bold italic">Words + Visuals Choice</span>
+            <h3 class="literary-italic-bold text-2xl text-white mt-1">Any Lekh + Graphic Designing</h3>
+            <div class="mt-3 mb-4 flex items-baseline gap-1.5">
+              <span class="literary-italic-bold text-4xl text-white">₹7,000 – ₹15,000</span>
+            </div>
+            <p class="text-xs text-muted italic mb-3">Choose which Lekh to pair with Graphic Designing:</p>
+
+            <div class="space-y-2">
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="radio" name="lekhGraphicChoice" class="sr-only" value="Copy Lekh + Graphic Designing" checked>
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Copy Lekh + Graphic Designing</span>
+                  <span class="text-pink-300">●</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="radio" name="lekhGraphicChoice" class="sr-only" value="Creative Lekh + Graphic Designing">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Creative Lekh + Graphic Designing</span>
+                  <span class="text-pink-300">●</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="radio" name="lekhGraphicChoice" class="sr-only" value="Branding Ad Lekh + Graphic Designing">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>Branding Ad Lekh + Graphic Designing</span>
+                  <span class="text-pink-300">●</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="radio" name="lekhGraphicChoice" class="sr-only" value="SEO Article & Blog Lekh + Graphic Designing">
+                <span class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-pink-300/30 bg-void/55 text-xs font-bold italic text-pink-50 transition-all">
+                  <span>SEO Blog Lekh + Graphic Designing</span>
+                  <span class="text-pink-300">●</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" onclick="confirmGraphicCombo()" class="mt-7 w-full py-3 rounded-xl glass-card hover:bg-pink-400/35 border-pink-200/45 text-sm font-bold italic text-white transition-all active:scale-95 cursor-pointer">
+            Book Lekh + Graphic Combo →
+          </button>
+        </div>
+
+        <!-- Bundle 3: Featured Three-Service Power Suite (₹20,000) -->
+        <div class="subtle-3d rounded-3xl p-7 flex flex-col justify-between bg-gradient-to-b from-fuchsia-700/50 via-pink-700/40 to-surface border-2 border-fuchsia-300/75 shadow-2xl shadow-pink-950/60 relative">
+          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-fuchsia-400 to-pink-400 text-[11px] font-bold italic uppercase tracking-wider text-void shadow-md">
+            Higher Authority Bundle
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-fuchsia-100 font-bold italic">Pick Any 3 Services</span>
+              <span id="tripleCounter" class="text-[11px] px-2.5 py-0.5 rounded-full bg-fuchsia-400/35 border border-fuchsia-200/45 text-white font-bold italic">3/3 Selected</span>
+            </div>
+            <h3 class="literary-italic-bold text-2xl text-white mt-1">Three-Service Custom Bundle</h3>
+            <div class="mt-3 mb-4 flex items-baseline gap-1.5">
+              <span class="literary-italic-bold text-4xl text-white">₹20,000</span>
+              <span class="text-xs text-pink-100 italic">/ for 3 services</span>
+            </div>
+            <p class="text-xs text-pink-100 italic mb-3">Customize your 3 choices:</p>
+
+            <div class="space-y-2">
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="triple-check sr-only" value="Copy Lekh" checked onchange="limitTripleChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-pink-200/35 bg-void/55 text-xs font-bold italic text-white transition-all">
+                  <span>Copy Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="triple-check sr-only" value="Branding Advertisement Lekh" checked onchange="limitTripleChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-pink-200/35 bg-void/55 text-xs font-bold italic text-white transition-all">
+                  <span>Branding Advertisement Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="triple-check sr-only" value="Website SEO Article & Blog Lekh" checked onchange="limitTripleChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-pink-200/35 bg-void/55 text-xs font-bold italic text-white transition-all">
+                  <span>Website SEO Article & Blog Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="triple-check sr-only" value="Creative Content Lekh" onchange="limitTripleChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-pink-200/35 bg-void/55 text-xs font-bold italic text-white transition-all">
+                  <span>Creative Content Lekh</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+
+              <label class="choice-chip block cursor-pointer select-none">
+                <input type="checkbox" class="triple-check sr-only" value="Graphic Designing" onchange="limitTripleChoices(this)">
+                <span class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-pink-200/35 bg-void/55 text-xs font-bold italic text-white transition-all">
+                  <span>Graphic Designing</span>
+                  <span class="text-fuchsia-200">✓</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" onclick="confirmTripleBundle()" class="mt-7 w-full py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-400 to-pink-400 hover:from-fuchsia-300 hover:to-pink-300 text-sm font-bold italic text-void shadow-lg shadow-pink-900/40 transition-all active:scale-95 cursor-pointer">
+            Select Required Lekh+Designing Services →
+          </button>
+        </div>
+
+        <!-- Bundle 4: Graphic Designing Standalone (₹10,000+) -->
+        <div onclick="selectPackage('Graphic Designing (Starting ₹10,000)')" class="subtle-3d glass-card rounded-3xl p-7 flex flex-col justify-between lg:col-span-1 cursor-pointer">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-pink-200 font-bold italic">Visual Identity</span>
+            <h3 class="literary-italic-bold text-2xl text-white mt-1">Graphic Designing</h3>
+            <div class="mt-4 mb-5 flex items-baseline gap-1.5">
+              <span class="text-xs text-pink-100 font-bold italic">Starting rate</span>
+              <span class="literary-italic-bold text-4xl text-white">₹10,000</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-muted italic font-medium">
+              <li class="flex items-center gap-2.5"><span class="text-fuchsia-300">✓</span> Brand Visual Kit & Logo Concepts</li>
+              <li class="flex items-center gap-2.5"><span class="text-fuchsia-300">✓</span> Campaign Posters & Social Creatives</li>
+              <li class="flex items-center gap-2.5"><span class="text-fuchsia-300">✓</span> High-Resolution Editable Source Files</li>
+            </ul>
+          </div>
+          <button type="button" class="mt-8 w-full py-3 rounded-xl glass-card hover:bg-pink-400/35 border-pink-200/45 text-sm font-bold italic text-white transition-all cursor-pointer">
+            Book Graphic Designing
+          </button>
+        </div>
+
+        <!-- Bundle 5: Website Designing Standalone (₹15,000+) -->
+        <div class="subtle-3d glass-card rounded-3xl p-7 flex flex-col justify-between md:col-span-1 lg:col-span-2">
+          <div class="grid sm:grid-cols-12 gap-6 items-center">
+            <div class="sm:col-span-7">
+              <span class="text-xs uppercase tracking-widest text-fuchsia-200 font-bold italic">Digital Flagship</span>
+              <h3 class="literary-italic-bold text-2xl sm:text-3xl text-white mt-1">Website Designing</h3>
+              <div class="mt-3 mb-4 flex items-baseline gap-1.5">
+                <span class="text-xs text-pink-100 font-bold italic">Starting rate</span>
+                <span class="literary-italic-bold text-4xl text-white">₹15,000</span>
+              </div>
+              <p class="text-sm text-muted italic leading-relaxed">
+                Custom-designed responsive websites lekh with aesthetic finesse, smooth interactions, and brand-aligned architecture.
+              </p>
+            </div>
+            <div class="sm:col-span-5 space-y-2.5 text-sm text-pink-50 italic font-medium">
+              <div class="flex items-center gap-2.5"><span class="text-pink-300">✓</span> Bespoke UI/UX Layout</div>
+              <div class="flex items-center gap-2.5"><span class="text-pink-300">✓</span> Mobile & Desktop Responsive</div>
+              <div class="flex items-center gap-2.5"><span class="text-pink-300">✓</span> SEO-Ready Clean Code</div>
+              <button type="button" onclick="selectPackage('Website Designing (Starting ₹15,000)')" class="mt-4 w-full py-3 rounded-xl bg-pink-400/30 hover:bg-pink-400/45 border border-pink-200/45 text-sm font-bold italic text-white transition-all active:scale-95 cursor-pointer">
+                Book Website Designing →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Commission Section -->
+  <section id="commission" class="relative z-10 py-20 px-5 sm:px-8 border-t border-pink-300/20">
+    <div class="max-w-4xl mx-auto glass-card rounded-3xl p-7 sm:p-12 shadow-2xl">
+      <div class="grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 space-y-5">
+          <span class="text-xs uppercase tracking-[0.2em] text-fuchsia-200 font-bold italic">Sacred Lekh By SacramentaLekhika</span>
+          <h2 class="literary-italic-bold text-3xl sm:text-4xl text-white leading-tight">Connect with Dharna Seth</h2>
+          <p class="text-sm text-pink-50 italic font-bold leading-relaxed">
+            “Looking for unique and error free contents, connect us.”
+          </p>
+
+          <div class="pt-1 space-y-3 text-sm">
+            <!-- Direct WhatsApp Connect Card (Number Hidden) -->
+            <button type="button" onclick="openWhatsAppDirect()" class="w-full text-left block p-3.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/55 transition-all group cursor-pointer">
+              <p class="text-[11px] uppercase tracking-wider text-[#4ade80] font-bold italic flex items-center gap-1.5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                <span>Direct WhatsApp Connect</span>
+              </p>
+              <p class="text-white font-bold italic text-base mt-0.5 group-hover:text-[#4ade80] transition-colors">Tap to Chat on WhatsApp →</p>
+            </button>
+
+            <div class="p-3.5 rounded-xl bg-void/70 border border-pink-300/30">
+              <p class="text-[11px] uppercase tracking-wider text-pink-200 font-bold italic">Official Correspondence</p>
+              <a href="mailto:dharnasethsacramentalekhika@dharnasethsacramentalekhika.com" class="text-white font-bold italic break-all hover:text-pink-200 transition-colors">
+                dharnasethsacramentalekhika@dharnasethsacramentalekhika.com
+              </a>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-void/70 border border-pink-300/30">
+              <p class="text-[11px] uppercase tracking-wider text-pink-200 font-bold italic">Trademark & Attribution</p>
+              <p class="text-white font-bold italic">Dharna Seth • SacramentaLekhika™ 🖊️💜🪯👑🧿</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="commissionForm" class="md:col-span-7 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold italic text-pink-100 mb-1.5">Your Name</label>
+              <input id="clientName" type="text" required placeholder="e.g. Aarav Verma" class="w-full px-4 py-3 rounded-xl bg-void/75 border border-pink-300/35 text-sm text-white placeholder-muted/60 focus:outline-none focus:border-fuchsia-300" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold italic text-pink-100 mb-1.5">Email Address</label>
+              <input id="clientEmail" type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-void/75 border border-pink-300/35 text-sm text-white placeholder-muted/60 focus:outline-none focus:border-fuchsia-300" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold italic text-pink-100 mb-1.5">Selected Service / Bundle Choice</label>
+            <input id="packageInput" type="text" value="Three-Service Bundle (₹20,000): Copy Lekh, Branding Advertisement Lekh, Website SEO Article & Blog Lekh" class="w-full px-4 py-3 rounded-xl bg-void/75 border border-pink-300/35 text-sm text-pink-100 font-bold italic focus:outline-none focus:border-fuchsia-300" />
+            <p id="selectionNotice" class="hidden mt-1.5 text-xs text-fuchsia-200 font-bold italic">✓ Bundle selection updated! Fill your details below and click Send on WhatsApp.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold italic text-pink-100 mb-1.5">Project Brief</label>
+            <textarea id="clientBrief" rows="4" required placeholder="Tell Dharna about your brand, content goals, or website & graphic design requirements..." class="w-full px-4 py-3 rounded-xl bg-void/75 border border-pink-300/35 text-sm text-white placeholder-muted/60 focus:outline-none focus:border-fuchsia-300"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <button type="button" onclick="sendViaWhatsApp()" class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold italic text-sm shadow-xl shadow-green-950/35 transition-all active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              <span>Send on WhatsApp</span>
+            </button>
+            <button type="button" onclick="sendViaEmail()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-400 to-pink-400 hover:from-fuchsia-300 hover:to-pink-300 text-void font-bold italic text-sm shadow-xl shadow-pink-900/35 transition-all active:scale-95 cursor-pointer">
+              Send via Email ✉
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-pink-300/20 py-10 px-5 sm:px-8 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted italic">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#332f33] flex items-center justify-center border border-rose-300/45">
+          <svg viewBox="0 0 120 120" class="w-7 h-7">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="2.5 4" />
+            <text x="60" y="64" text-anchor="middle" fill="#fb7185" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="14">SL</text>
+          </svg>
+        </div>
+        <p>© 2026 <strong class="text-white font-bold">Sacred Lekh By SacramentaLekhika™</strong> • <span class="text-pink-200 font-bold">Dharna Seth</span> 🖊️💜🪯👑🧿<br /><strong class="text-white font-bold">Sacred Lekh<br />By SacramentaLekhika</strong></p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openWhatsAppDirect()" class="text-[#4ade80] font-bold hover:underline cursor-pointer">Connect on WhatsApp</button>
+        <span class="text-pink-200/85 font-bold">dharnasethsacramentalekhika.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Connect Button -->
+  <button type="button" onclick="openWhatsAppDirect()" aria-label="Connect on WhatsApp" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold italic text-xs sm:text-sm shadow-2xl shadow-black/50 transition-transform hover:scale-105 active:scale-95 cursor-pointer">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    <span>WhatsApp</span>
+  </button>
+
+  <!-- Excerpt Reader Modal -->
+  <div id="readerModal" onclick="if(event.target===this) closeReader()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-10 relative border border-pink-300/45 shadow-2xl transform transition-all">
+      <button type="button" onclick="closeReader()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pink-900 hover:bg-pink-600 text-pink-100 flex items-center justify-center text-lg transition-colors active:scale-95 cursor-pointer">✕</button>
+      <span id="modalTag" class="text-xs uppercase tracking-widest text-fuchsia-200 font-bold italic"></span>
+      <h3 id="modalTitle" class="literary-italic-bold text-2xl sm:text-3xl text-white mt-2 mb-5 leading-snug"></h3>
+      <div id="modalBody" class="space-y-4 text-pink-50 leading-relaxed font-serif italic text-xl max-h-[55vh] overflow-y-auto pr-2"></div>
+      <div class="mt-6 pt-4 border-t border-pink-300/25 flex flex-wrap items-center justify-between gap-3 text-xs text-pink-200 font-bold italic">
+        <span id="modalSignature">Dharna Seth • SacramentaLekhika™</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="openWhatsAppDirect('Hello Dharna Seth (SacramentaLekhika), I read your sample and would like to connect.')" class="px-4 py-2 rounded-lg bg-[#25D366] text-black font-bold italic active:scale-95 cursor-pointer">Discuss on WhatsApp</button>
+          <button type="button" onclick="closeReader()" class="px-4 py-2 rounded-lg bg-pink-500 text-white font-bold italic active:scale-95 cursor-pointer">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reliable Section Scroller
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        const yOffset = -80;
+        const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    // Direct WhatsApp Opener (Number kept hidden from visible UI)
+    function openWhatsAppDirect(customText) {
+      const text = encodeURIComponent(customText || "Hello Dharna Seth (SacramentaLekhika), I visited your portfolio and would like to connect for a project.");
+      window.open("https://wa.me/918527804889?text=" + text, "_blank", "noopener");
+    }
+
+    // Interactive Bundle Choice Logic
+    function limitDuoChoices(changedBox) {
+      const checks = Array.from(document.querySelectorAll('.duo-check'));
+      const checked = checks.filter(c => c.checked);
+      if (checked.length > 2) {
+        changedBox.checked = false;
+      }
+      const count = checks.filter(c => c.checked).length;
+      document.getElementById('duoCounter').textContent = count + '/2 Selected';
+    }
+
+    function confirmDuoBundle() {
+      const selected = Array.from(document.querySelectorAll('.duo-check:checked')).map(c => c.value);
+      const label = selected.length > 0 ? selected.join(' + ') : 'Any 2 Lekh Services';
+      selectPackage('Starter Duo (Starting ₹5,000): ' + label);
+    }
+
+    function confirmGraphicCombo() {
+      const chosen = document.querySelector('input[name="lekhGraphicChoice"]:checked');
+      const label = chosen ? chosen.value : 'Any Lekh + Graphic Designing';
+      selectPackage(label + ' (₹7,000 – ₹15,000)');
+    }
+
+    function limitTripleChoices(changedBox) {
+      const checks = Array.from(document.querySelectorAll('.triple-check'));
+      const checked = checks.filter(c => c.checked);
+      if (checked.length > 3) {
+        changedBox.checked = false;
+      }
+      const count = checks.filter(c => c.checked).length;
+      document.getElementById('tripleCounter').textContent = count + '/3 Selected';
+    }
+
+    function confirmTripleBundle() {
+      const selected = Array.from(document.querySelectorAll('.triple-check:checked')).map(c => c.value);
+      const label = selected.length > 0 ? selected.join(', ') : 'Copy Lekh, Branding Advertisement Lekh, Website SEO Article & Blog Lekh';
+      selectPackage('Three-Service Bundle (₹20,000): ' + label);
+    }
+
+    // Signature Quotes Interactive Switcher
+    const signatureQuotes = [
+      "“Lucky are those who have ears to whisper their heart”",
+      "“Pure soul beats rythmatically”",
+      "“Transperancy Enhance Focus”"
+    ];
+
+    function switchQuote(idx) {
+      const quoteEl = document.getElementById('activeQuoteText');
+      quoteEl.style.opacity = '0';
+      setTimeout(() => {
+        quoteEl.textContent = signatureQuotes[idx];
+        quoteEl.style.opacity = '1';
+      }, 150);
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('qBtn' + i);
+        if (i === idx) {
+          btn.classList.add('active-quote', 'text-white');
+          btn.classList.remove('bg-void/55', 'text-pink-100');
+        } else {
+          btn.classList.remove('active-quote', 'text-white');
+          btn.classList.add('bg-void/55', 'text-pink-100');
+        }
+      }
+    }
+
+    // Excerpt Reader Data
+    const excerpts = [
+      {
+        tag: "Creative Lekh • Dharna Seth • SacramentaLekhika",
+        title: "“Understanding reflects the depth of a genuine bond”",
+        signature: "Dharna Seth • SacramentaLekhika",
+        paragraphs: [
+          "“Understanding reflects the depth of a genuine bond” — Dharna Seth, SacramentaLekhika.",
+          "True connection does not demand constant explanation; it lives in quiet comprehension, patience, and the ability to hear what remains unspoken between two hearts."
+        ]
+      },
+      {
+        tag: "Editorial & Life Philosophy • Dharna Seth • SacramentaLekhika",
+        title: "“The grace of life lies in its way of revealing fruitful paths to cherish ahead”",
+        signature: "Dharna Seth • SacramentaLekhika",
+        paragraphs: [
+          "“The grace of life lies in its way of revealing fruitful paths to cherish ahead” — Dharna Seth, SacramentaLekhika.",
+          "Every chapter unfolds with purpose when approached with clarity and gratitude, turning uncertain steps into meaningful milestones worth cherishing."
+        ]
+      },
+      {
+        tag: "SEO & Editorial Reflection • SacramentaLekhika",
+        title: "“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead”",
+        signature: "SacramentaLekhika",
+        paragraphs: [
+          "“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead” — SacramentaLekhika.",
+          "Strength is born the moment we embrace truth without bitterness, allowing acceptance to become the quiet foundation for every blessing yet to arrive."
+        ]
+      },
+      {
+        tag: "Copy & Brand Philosophy • SacramentaLekhika",
+        title: "“The real luxury is having a heart like magical treasure box filled with qualities like loyalty, empathy, love, devotion & respect for others”",
+        signature: "SacramentaLekhika",
+        paragraphs: [
+          "“The real luxury is having a heart like magical treasure box filled with qualities like loyalty, empathy, love, devotion & respect for others” — SacramentaLekhika.",
+          "Beyond material ornaments, timeless richness resides in character—where loyalty, empathy, devotion, and genuine respect define the true measure of a soul."
+        ]
+      },
+      {
+        tag: "Branding Ad & Copy Lekh • 4 min read",
+        title: "The Quiet Luxury of Heritage Lekh",
+        signature: "Dharna Seth • SacramentaLekhika",
+        paragraphs: [
+          "A founder story and flagship landing page narrative lekh for an artisanal Indian botanical label seeking international resonance.",
+          "True luxury never raises its voice—it lingers in the patience of hand-harvested botanicals, ancestral wisdom, and the quiet reverence of lekh passed across generations."
+        ]
+      },
+      {
+        tag: "SEO Article & Blog Lekh • 6 min read",
+        title: "Monsoon Letters from Old Delhi",
+        signature: "Dharna Seth • SacramentaLekhika",
+        paragraphs: [
+          "A reflective long-form feature tracing memory, rain-washed courtyards, and the enduring intimacy of handwritten correspondence.",
+          "When the first monsoon showers touch red sandstone and weathered wooden doors, every folded letter becomes a time capsule holding scent, ink, and unhurried affection."
+        ]
+      }
+    ];
+
+    function openReader(index) {
+      const item = excerpts[index];
+      document.getElementById('modalTag').textContent = item.tag;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSignature').textContent = item.signature;
+      document.getElementById('modalBody').innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join('');
+      const modal = document.getElementById('readerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReader() {
+      const modal = document.getElementById('readerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sampleCards = document.querySelectorAll('.sample-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-gradient-to-r', 'from-fuchsia-400', 'to-pink-400', 'text-void');
+          b.classList.add('glass-card', 'text-muted');
+        });
+        btn.classList.add('bg-gradient-to-r', 'from-fuchsia-400', 'to-pink-400', 'text-void');
+        btn.classList.remove('glass-card', 'text-muted');
+
+        const filter = btn.getAttribute('data-filter');
+        sampleCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Package & Service Selection Auto-fill & Scroll
+    function selectPackage(pkgName) {
+      const input = document.getElementById('packageInput');
+      const notice = document.getElementById('selectionNotice');
+      input.value = pkgName;
+      notice.classList.remove('hidden');
+      scrollToSection('commission');
+      setTimeout(() => {
+        input.focus();
+      }, 450);
+    }
+
+    // Direct WhatsApp Form Sender
+    function sendViaWhatsApp() {
+      const name = document.getElementById('clientName').value || 'Prospective Client';
+      const pkg = document.getElementById('packageInput').value;
+      const brief = document.getElementById('clientBrief').value || 'Interested in connecting for a new project.';
+      const msg = encodeURIComponent(`Hello Dharna Seth (SacramentaLekhika),\n\nName: ${name}\nSelected Service/Bundle: ${pkg}\nProject Brief: ${brief}`);
+      window.open(`https://wa.me/918527804889?text=${msg}`, '_blank', 'noopener');
+    }
+
+    // Direct Email Form Sender
+    function sendViaEmail() {
+      const name = document.getElementById('clientName').value || 'Prospective Client';
+      const pkg = document.getElementById('packageInput').value;
+      const brief = document.getElementById('clientBrief').value || 'Interested in connecting for a new project.';
+      const subject = encodeURIComponent(`Project Inquiry: ${pkg} — ${name}`);
+      const body = encodeURIComponent(`Hello Dharna Seth (Sacred Lekh By SacramentaLekhika),\n\nName: ${name}\nSelected Service/Bundle: ${pkg}\n\nProject Brief:\n${brief}`);
+      window.location.href = `mailto:dharnasethsacramentalekhika@dharnasethsacramentalekhika.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
