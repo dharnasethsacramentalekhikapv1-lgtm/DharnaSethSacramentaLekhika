@@ -86,6 +86,45 @@
       0%, 100% { transform: perspective(700px) rotateX(2deg) rotateY(-2deg) translateY(0px); }
       50% { transform: perspective(700px) rotateX(-2deg) rotateY(2deg) translateY(-4px); }
     }
+    @keyframes welcomeShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes welcomePulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.08); }
+    }
+    .welcome-backdrop {
+      opacity: 0;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .welcome-backdrop.is-visible {
+      opacity: 1;
+    }
+    .welcome-dialog-card {
+      opacity: 0;
+      transform: perspective(1000px) translateY(32px) scale(0.91) rotateX(7deg);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        0 30px 70px -12px rgba(15, 4, 14, 0.9),
+        0 0 45px -8px rgba(240, 171, 252, 0.42),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
+    }
+    .welcome-backdrop.is-visible .welcome-dialog-card {
+      opacity: 1;
+      transform: perspective(1000px) translateY(0px) scale(1) rotateX(0deg);
+    }
+    .welcome-shimmer-ring {
+      background: linear-gradient(125deg, rgba(240, 171, 252, 0.55), rgba(249, 168, 212, 0.25), rgba(253, 164, 175, 0.65), rgba(240, 171, 252, 0.55));
+      background-size: 250% 250%;
+      animation: welcomeShimmer 7s ease infinite;
+    }
+    .welcome-aurora {
+      animation: welcomePulseGlow 5s ease-in-out infinite;
+    }
     .tm-ring-spin {
       animation: spinSlow 34s linear infinite;
       transform-box: fill-box;
@@ -153,9 +192,7 @@
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="text-[10px] tracking-[0.14em] text-pink-200 font-bold italic block">Sacred Lekh by</span>
-          <span class="literary-italic-bold text-xl sm:text-2xl tracking-wide text-white block leading-none my-0.5">Dharna Seth</span>
-          <span class="text-[11px] tracking-[0.14em] text-pink-200 font-bold italic block">SacramentaLekhika</span>
+          <span class="literary-italic-bold text-base sm:text-lg tracking-wide text-white block leading-snug">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</span>
           <span class="text-[11px] block mt-0.5">🖊️👑🎨🪯💜🪄🪔✨🧿</span>
         </div>
       </button>
@@ -202,9 +239,7 @@
         </p>
 
         <div class="text-sm font-bold italic text-pink-100 leading-relaxed">
-          <span class="block">Sacred Lekh by</span>
-          <span class="block text-white text-base">Dharna Seth</span>
-          <span class="block text-fuchsia-200">SacramentaLekhika</span>
+          <span class="block text-white text-base">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</span>
           <span class="block mt-0.5">🖊️👑🎨🪯💜🪄🪔✨🧿</span>
         </div>
 
@@ -277,9 +312,7 @@
                 “Lucky are those who have ears to whisper their heart”
               </blockquote>
               <p class="mt-2 text-xs text-pink-200 font-bold italic leading-relaxed">
-                Sacred Lekh by<br />
-                Dharna Seth<br />
-                SacramentaLekhika<br />
+                DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika<br />
                 🖊️👑🎨🪯💜🪄🪔✨🧿
               </p>
             </div>
@@ -299,9 +332,7 @@
 
             <div class="pt-3 border-t border-pink-200/25 flex items-center justify-between gap-2">
               <div class="leading-snug">
-                <p class="text-[11px] text-pink-200 font-bold italic">Sacred Lekh by</p>
-                <p class="literary-italic-bold text-xl text-white leading-tight">Dharna Seth</p>
-                <p class="text-xs text-pink-200 font-bold italic">SacramentaLekhika</p>
+                <p class="literary-italic-bold text-base sm:text-lg text-white leading-snug">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</p>
                 <p class="text-xs mt-0.5">🖊️👑🎨🪯💜🪄🪔✨🧿</p>
               </div>
               <button type="button" onclick="openWhatsAppDirect()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366]/25 hover:bg-[#25D366]/40 border border-[#25D366]/55 text-[11px] text-white font-bold italic transition-all active:scale-95 cursor-pointer">
@@ -344,14 +375,12 @@
             </div>
             <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“Understanding reflects the depth of a genuine bond”</h3>
             <p class="text-sm text-muted italic leading-relaxed mb-6">
-              <em>Sacred Lekh by</em><br />
-              <em>Dharna Seth</em><br />
-              <em>SacramentaLekhika</em><br />
+              <em>DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</em><br />
               <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             </p>
           </div>
           <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between gap-2">
-            <span class="text-xs text-pink-200 font-bold italic">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+            <span class="text-xs text-pink-200 font-bold italic">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             <span class="shrink-0 text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
               Read Sample <span>→</span>
             </span>
@@ -367,14 +396,12 @@
             </div>
             <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“The grace of life lies in its way of revealing fruitful paths to cherish ahead”</h3>
             <p class="text-sm text-muted italic leading-relaxed mb-6">
-              <em>Sacred Lekh by</em><br />
-              <em>Dharna Seth</em><br />
-              <em>SacramentaLekhika</em><br />
+              <em>DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</em><br />
               <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             </p>
           </div>
           <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between gap-2">
-            <span class="text-xs text-pink-200 font-bold italic">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+            <span class="text-xs text-pink-200 font-bold italic">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             <span class="shrink-0 text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
               Read Sample <span>→</span>
             </span>
@@ -390,14 +417,12 @@
             </div>
             <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead”</h3>
             <p class="text-sm text-muted italic leading-relaxed mb-6">
-              <em>Sacred Lekh by</em><br />
-              <em>Dharna Seth</em><br />
-              <em>SacramentaLekhika</em><br />
+              <em>DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</em><br />
               <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             </p>
           </div>
           <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between gap-2">
-            <span class="text-xs text-pink-200 font-bold italic">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+            <span class="text-xs text-pink-200 font-bold italic">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             <span class="shrink-0 text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
               Read Sample <span>→</span>
             </span>
@@ -413,14 +438,12 @@
             </div>
             <h3 class="literary-italic-bold text-2xl text-white mb-2.5">“The real luxury is having a heart like magical treasure box...”</h3>
             <p class="text-sm text-muted italic leading-relaxed mb-6">
-              <em>Sacred Lekh by</em><br />
-              <em>Dharna Seth</em><br />
-              <em>SacramentaLekhika</em><br />
+              <em>DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</em><br />
               <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             </p>
           </div>
           <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between gap-2">
-            <span class="text-xs text-pink-200 font-bold italic">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+            <span class="text-xs text-pink-200 font-bold italic">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             <span class="shrink-0 text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
               Read Sample <span>→</span>
             </span>
@@ -436,14 +459,12 @@
             </div>
             <h3 class="literary-italic-bold text-2xl text-white mb-2.5">The Quiet Luxury of Heritage Lekh</h3>
             <p class="text-sm text-muted italic leading-relaxed mb-6">
-              <em>Sacred Lekh by</em><br />
-              <em>Dharna Seth</em><br />
-              <em>SacramentaLekhika</em><br />
+              <em>DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</em><br />
               <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             </p>
           </div>
           <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between gap-2">
-            <span class="text-xs text-pink-200 font-bold italic">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+            <span class="text-xs text-pink-200 font-bold italic">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             <span class="shrink-0 text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
               Read Excerpt <span>→</span>
             </span>
@@ -459,14 +480,12 @@
             </div>
             <h3 class="literary-italic-bold text-2xl text-white mb-2.5">Monsoon Letters from Old Delhi</h3>
             <p class="text-sm text-muted italic leading-relaxed mb-6">
-              <em>Sacred Lekh by</em><br />
-              <em>Dharna Seth</em><br />
-              <em>SacramentaLekhika</em><br />
+              <em>DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</em><br />
               <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             </p>
           </div>
           <div class="pt-4 border-t border-pink-300/20 flex items-center justify-between gap-2">
-            <span class="text-xs text-pink-200 font-bold italic">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+            <span class="text-xs text-pink-200 font-bold italic">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
             <span class="shrink-0 text-xs font-bold italic text-fuchsia-200 hover:text-white flex items-center gap-1.5 transition-colors">
               Read Excerpt <span>→</span>
             </span>
@@ -803,9 +822,7 @@
             <p>
               May you get desired life ahead only<br />
               Stay Healthy Always<br />
-              Sacred Lekh by<br />
-              Dharna Seth<br />
-              SacramentaLekhika<br />
+              DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika<br />
               Intersted can connect us.<br />
               🖊️👑🎨🪯💜🪄🪔✨🧿
             </p>
@@ -831,9 +848,7 @@
             <div class="p-3.5 rounded-xl bg-void/70 border border-pink-300/30 leading-relaxed">
               <p class="text-[11px] uppercase tracking-wider text-pink-200 font-bold italic mb-1">Trademark & Attribution</p>
               <p class="text-white font-bold italic">
-                Sacred Lekh by<br />
-                Dharna Seth<br />
-                SacramentaLekhika<br />
+                DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika<br />
                 🖊️👑🎨🪯💜🪄🪔✨🧿
               </p>
             </div>
@@ -889,13 +904,17 @@
           </svg>
         </div>
         <p class="leading-relaxed">
-          © 2026 <strong class="text-white font-bold">Sacred Lekh by</strong><br />
-          <span class="text-pink-200 font-bold">Dharna Seth</span><br />
-          <strong class="text-white font-bold">SacramentaLekhika</strong><br />
-          <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+          <button type="button" onclick="openCopyrightModal()" title="View Certificate of Copyright & Terms & Conditions" class="text-left hover:text-fuchsia-200 transition-colors cursor-pointer group">
+            <span class="inline-flex items-center gap-1 font-bold text-white group-hover:text-fuchsia-200 underline decoration-pink-300/60 underline-offset-2">© 2026</span> <strong class="text-white font-bold">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika</strong><br />
+            <span>🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+          </button>
         </p>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+        <button type="button" onclick="openCopyrightModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-400/20 hover:bg-pink-400/35 border border-pink-300/45 text-pink-100 hover:text-white font-bold transition-all cursor-pointer">
+          <span class="text-sm not-italic leading-none">©</span>
+          <span>Copyright & Terms</span>
+        </button>
         <button type="button" onclick="openWhatsAppDirect()" class="text-[#4ade80] font-bold hover:underline cursor-pointer">Connect on WhatsApp</button>
         <span class="text-pink-200/85 font-bold">dharnasethsacramentalekhika.com</span>
       </div>
@@ -916,11 +935,247 @@
       <h3 id="modalTitle" class="literary-italic-bold text-2xl sm:text-3xl text-white mt-2 mb-5 leading-snug"></h3>
       <div id="modalBody" class="space-y-4 text-pink-50 leading-relaxed font-serif italic text-xl max-h-[55vh] overflow-y-auto pr-2"></div>
       <div class="mt-6 pt-4 border-t border-pink-300/25 flex flex-wrap items-center justify-between gap-3 text-xs text-pink-200 font-bold italic">
-        <span id="modalSignature">Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
+        <span id="modalSignature">DSacred Lekh &amp; Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿</span>
         <div class="flex gap-2">
           <button type="button" onclick="openWhatsAppDirect('Hello Dharna Seth (SacramentaLekhika), I read your sample and would like to connect.')" class="px-4 py-2 rounded-lg bg-[#25D366] text-black font-bold italic active:scale-95 cursor-pointer">Discuss on WhatsApp</button>
           <button type="button" onclick="closeReader()" class="px-4 py-2 rounded-lg bg-pink-500 text-white font-bold italic active:scale-95 cursor-pointer">Close</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate of Copyright & Terms & Conditions Modal -->
+  <div id="copyrightModal" onclick="if(event.target===this) closeCopyrightModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#fbf6e9] text-[#1c2434] shadow-2xl border-4 border-[#1b365d]">
+      <!-- Close Button -->
+      <button type="button" onclick="closeCopyrightModal()" aria-label="Close Copyright Certificate" class="sticky top-3 float-right mr-3 mt-3 z-20 w-9 h-9 rounded-full bg-[#1b365d] hover:bg-[#2a4b7c] text-[#fbf6e9] flex items-center justify-center text-base font-bold shadow-lg transition-colors active:scale-95 cursor-pointer">✕</button>
+
+      <!-- Inner Gold Ornamental Frame -->
+      <div class="m-2.5 sm:m-4 p-4 sm:p-8 border-2 border-[#b89146] relative">
+        <div class="border border-[#d4b46a] p-4 sm:p-7">
+
+          <!-- Top Emblem: Scales of Justice & Laurel Wreath -->
+          <div class="flex flex-col items-center text-center mb-4">
+            <svg viewBox="0 0 220 82" class="w-44 sm:w-52 h-auto mb-1">
+              <!-- Laurel Branches -->
+              <path d="M72 62 C52 58, 42 44, 46 26 C52 34, 58 46, 74 54 Z" fill="#c5a059" opacity="0.85"/>
+              <path d="M66 67 C44 65, 32 52, 34 35 C42 42, 49 53, 68 60 Z" fill="#b0893e" opacity="0.75"/>
+              <path d="M148 62 C168 58, 178 44, 174 26 C168 34, 162 46, 146 54 Z" fill="#c5a059" opacity="0.85"/>
+              <path d="M154 67 C176 65, 188 52, 186 35 C178 42, 171 53, 152 60 Z" fill="#b0893e" opacity="0.75"/>
+              <!-- Center Navy Shield -->
+              <path d="M110 8 L138 18 L138 44 C138 60, 124 70, 110 76 C96 70, 82 60, 82 44 L82 18 Z" fill="#1b365d" stroke="#c5a059" stroke-width="2.5"/>
+              <!-- Scales of Justice -->
+              <line x1="110" y1="22" x2="110" y2="58" stroke="#f0d38c" stroke-width="2.2"/>
+              <line x1="94" y1="30" x2="126" y2="30" stroke="#f0d38c" stroke-width="2.2"/>
+              <line x1="102" y1="58" x2="118" y2="58" stroke="#f0d38c" stroke-width="2.5"/>
+              <!-- Left Pan -->
+              <path d="M94 30 L88 43 L100 43 Z" fill="none" stroke="#f0d38c" stroke-width="1.3"/>
+              <path d="M87 43 Q94 49 101 43 Z" fill="#f0d38c"/>
+              <!-- Right Pan -->
+              <path d="M126 30 L120 43 L132 43 Z" fill="none" stroke="#f0d38c" stroke-width="1.3"/>
+              <path d="M119 43 Q126 49 133 43 Z" fill="#f0d38c"/>
+              <!-- Scroll Flourish -->
+              <path d="M55 72 Q82 64 110 76 Q138 64 165 72" fill="none" stroke="#b89146" stroke-width="1.6"/>
+            </svg>
+            <p class="text-[10px] sm:text-[11px] tracking-[0.18em] font-bold text-[#1b365d] uppercase">
+              INTELLECTUAL PROPERTY PROTECTION • LEGAL DECLARATION
+            </p>
+          </div>
+
+          <!-- Certificate Header -->
+          <div class="text-center space-y-1.5">
+            <h2 class="font-serif font-bold text-xl sm:text-3xl tracking-wide text-[#1b365d] uppercase leading-tight">
+              CERTIFICATE OF COPYRIGHT &amp;<br />INTELLECTUAL PROPERTY DECLARATION
+            </h2>
+            <p class="text-xs sm:text-sm font-bold tracking-[0.12em] text-[#1c2434] uppercase pt-1">
+              OFFICIAL POLICY STATEMENT • PUBLIC NOTICE
+            </p>
+            <p class="text-xs sm:text-sm font-semibold text-[#1b365d]">
+              dharnasethsacramentalekhika.com
+            </p>
+            <div class="pt-1.5 text-[11px] sm:text-xs font-bold tracking-wider text-[#1c2434] uppercase leading-relaxed">
+              <p>OWNER &amp; AUTHOR: DHARNA SETH (SACRAMENTALEKHIKA)</p>
+              <p>EFFECTIVE DATE: DECEMBER 2026</p>
+            </div>
+          </div>
+
+          <!-- Ornamental Gold Divider -->
+          <div class="flex items-center justify-center gap-3 my-4">
+            <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#b89146] to-[#b89146]"></span>
+            <span class="text-[#b89146] text-base select-none">❦ ❖ ❦</span>
+            <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#b89146] to-[#b89146]"></span>
+          </div>
+
+          <!-- Terms & Conditions Clauses (1 to 5) -->
+          <div class="space-y-4 text-left text-xs sm:text-[13.5px] leading-relaxed text-[#1f2937]">
+            <div>
+              <h3 class="font-serif font-bold text-sm sm:text-base text-[#1b365d] uppercase tracking-wide mb-0.5">
+                1. OWNERSHIP OF CONTENT
+              </h3>
+              <p>
+                All original content published on this website—including written works, Sacred Lekh samples, poetry, prose, articles, taglines, graphics, logos, branding, and layout—is the exclusive intellectual property of Dharna Seth (SacramentaLekhika). All rights are reserved under the Copyright Act, 1957 (India) and international copyright laws.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif font-bold text-sm sm:text-base text-[#1b365d] uppercase tracking-wide mb-0.5">
+                2. PERMITTED USE
+              </h3>
+              <p>
+                Visitors are permitted to view and read the content for personal, non-commercial purposes. Sharing links or brief excerpts (up to 2 lines) on social media is permitted, provided clear, visible credit is given to Dharna Seth (SacramentaLekhika) with a direct link to dharnasethsacramentalekhika.com.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif font-bold text-sm sm:text-base text-[#1b365d] uppercase tracking-wide mb-0.5">
+                3. PROHIBITED USE
+              </h3>
+              <p>
+                Unauthorized copying, reproduction, republishing, distribution, or commercial sale of any written material, samples, or visual assets from this website is strictly prohibited. You may not claim any work as your own, remove author credits, use content for commercial purposes, or use automated scraping.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif font-bold text-sm sm:text-base text-[#1b365d] uppercase tracking-wide mb-0.5">
+                4. PERMISSIONS &amp; LICENSING
+              </h3>
+              <p>
+                For custom writing inquiries, licensing requests, or to reproduce any material from this website, contact Dharna Seth (SacramentaLekhika) directly via official channels on dharnasethsacramentalekhika.com.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif font-bold text-sm sm:text-base text-[#1b365d] uppercase tracking-wide mb-0.5">
+                5. ENFORCEMENT
+              </h3>
+              <p>
+                Unauthorized use or reproduction of any content from this website may result in immediate copyright takedown requests, digital infringement notices, and legal action under applicable laws.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ornamental Gold Divider -->
+          <div class="flex items-center justify-center gap-3 my-5">
+            <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#b89146] to-[#b89146]"></span>
+            <span class="text-[#b89146] text-base select-none">❦ ❖ ❦</span>
+            <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#b89146] to-[#b89146]"></span>
+          </div>
+
+          <!-- Signature & Official Gold Seal -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-1">
+            <!-- Declarant / Author -->
+            <div class="text-center sm:text-left">
+              <p class="text-[11px] font-bold tracking-wider text-[#1b365d] uppercase">DECLARANT / AUTHOR:</p>
+              <p class="font-script text-3xl sm:text-4xl font-bold text-[#1b365d] -rotate-2 my-0.5 select-none">Dharna Seth</p>
+              <div class="w-44 h-[1px] bg-[#1b365d]/60 mx-auto sm:mx-0 mb-1"></div>
+              <p class="text-xs font-bold text-[#1c2434]">Dharna Seth (SacramentaLekhika)</p>
+              <p class="text-[11px] font-medium text-[#374151]">Copyright Holder &amp; Creator</p>
+            </div>
+
+            <!-- Official Gold Seal -->
+            <div class="shrink-0">
+              <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md">
+                <defs>
+                  <radialGradient id="goldSealGrad" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#f7e3a1" />
+                    <stop offset="55%" stop-color="#d4af37" />
+                    <stop offset="100%" stop-color="#9c7521" />
+                  </radialGradient>
+                </defs>
+                <!-- Serrated Gold Badge -->
+                <polygon fill="url(#goldSealGrad)" stroke="#8a6518" stroke-width="1.5"
+                  points="70,4 78,10 88,6 94,14 105,13 108,23 119,25 119,36 129,41 126,52 134,59 128,69 134,79 126,86 129,97 119,102 119,113 108,115 105,125 94,124 88,132 78,128 70,134 62,128 52,132 46,124 35,125 32,115 21,113 21,102 11,97 14,86 6,79 12,69 6,59 14,52 11,41 21,36 21,25 32,23 35,13 46,14 52,6 62,10" />
+                <circle cx="70" cy="69" r="50" fill="none" stroke="#6e4f10" stroke-width="1.4" />
+                <circle cx="70" cy="69" r="46" fill="none" stroke="#6e4f10" stroke-width="0.7" stroke-dasharray="2 2" />
+                <text x="70" y="34" text-anchor="middle" fill="#4a3306" font-size="8.2" font-weight="800" letter-spacing="1.2">OFFICIAL SEAL</text>
+                <text x="70" y="54" text-anchor="middle" fill="#4a3306" font-size="9.5" font-weight="800">© 2026</text>
+                <text x="70" y="67" text-anchor="middle" fill="#4a3306" font-size="8.8" font-weight="800">DHARNA SETH</text>
+                <text x="70" y="78" text-anchor="middle" fill="#4a3306" font-size="6.4" font-weight="700">(SACRAMENTALEKHIKA)</text>
+                <text x="70" y="106" text-anchor="middle" fill="#4a3306" font-size="7.2" font-weight="800" letter-spacing="0.8">ALL RIGHTS RESERVED</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Certificate Footer -->
+          <div class="mt-5 pt-3 border-t border-[#d4b46a] text-center text-[11px] font-semibold text-[#1c2434] space-y-1">
+            <p>© 2026 Dharna Seth (SacramentaLekhika). All Rights Reserved.</p>
+            <p class="text-[#1b365d]">dharnasethsacramentalekhika.com</p>
+            <div class="pt-2">
+              <button type="button" onclick="closeCopyrightModal()" class="px-5 py-1.5 rounded-lg bg-[#1b365d] hover:bg-[#2a4b7c] text-[#fbf6e9] text-xs font-bold tracking-wide transition-colors cursor-pointer">
+                Close
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Welcome Pop-up Modal with Smooth 3D Transition -->
+  <div id="welcomeModal" onclick="if(event.target===this) closeWelcomeModal()" class="welcome-backdrop fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 bg-[#140611]/80 backdrop-blur-lg">
+    <!-- Outer Shimmer Gradient Frame -->
+    <div class="welcome-dialog-card welcome-shimmer-ring relative w-full max-w-xl rounded-[2rem] p-[1.5px] overflow-hidden">
+      <!-- Inner Royal Plum Glass Surface -->
+      <div class="relative rounded-[calc(2rem-1.5px)] bg-gradient-to-br from-[#35162f]/95 via-[#2a1224]/98 to-[#431b3b]/95 p-6 sm:p-10 text-center overflow-hidden">
+
+        <!-- Floating Ambient Glow Orbs inside Modal -->
+        <div class="welcome-aurora pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-fuchsia-400/25 blur-3xl"></div>
+        <div class="welcome-aurora pointer-events-none absolute -bottom-20 -right-20 w-56 h-56 rounded-full bg-pink-400/25 blur-3xl"></div>
+
+        <!-- Close Icon Button -->
+        <button type="button" onclick="closeWelcomeModal()" aria-label="Close Welcome Popup" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-pink-950/80 hover:bg-pink-500 border border-pink-300/35 text-pink-100 hover:text-white flex items-center justify-center text-sm font-bold transition-all duration-300 hover:rotate-90 active:scale-95 cursor-pointer">
+          ✕
+        </button>
+
+        <!-- Miniature Trademark Crest Accent -->
+        <div class="relative z-10 flex justify-center mb-4">
+          <div class="w-16 h-16 rounded-full tm-charcoal-bg tm-3d-badge flex items-center justify-center border border-[#dc535e]/65">
+            <svg viewBox="0 0 120 120" class="w-15 h-15">
+              <g class="tm-ring-spin tm-stipple-ring" data-cx="60" data-cy="60" data-r="50" data-spread="5" data-count="260"></g>
+              <text x="61" y="64" text-anchor="middle" fill="#2b090d" font-family="'Caveat', cursive" font-weight="700" font-size="11.2" textLength="74" lengthAdjust="spacingAndGlyphs">SacramentaLekhika</text>
+              <text x="60" y="63" text-anchor="middle" fill="#ff858f" font-family="'Caveat', cursive" font-weight="700" font-size="11.2" textLength="74" lengthAdjust="spacingAndGlyphs">SacramentaLekhika</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Ornamental Divider Top -->
+        <div class="relative z-10 flex items-center justify-center gap-3 mb-4">
+          <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-fuchsia-300/70"></span>
+          <span class="text-xs text-fuchsia-200 tracking-[0.25em] font-bold italic uppercase">Welcome</span>
+          <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-fuchsia-300/70"></span>
+        </div>
+
+        <!-- Exact User Welcome Copy -->
+        <div class="relative z-10 space-y-4">
+          <h2 class="literary-italic-bold text-2xl sm:text-3xl leading-snug gradient-text">
+            “Staying Satisfied Requires Letting Go or You have to become Achiever”
+          </h2>
+
+          <p class="text-sm sm:text-base text-pink-50 font-bold italic leading-relaxed">
+            We are here to provide you with the best experience of digital marketing services. Our niche is the fusion of creativity and reality. I, Dharna Seth (SacramentaLekhika), welcome you to the world of DSacred Lekh &amp; Likhawat.
+          </p>
+
+          <p class="text-sm sm:text-base text-fuchsia-200 font-bold italic">
+            Thank you for visiting us.
+          </p>
+
+          <!-- Signature Block -->
+          <div class="pt-2 border-t border-pink-300/25 text-sm sm:text-base font-bold italic leading-relaxed">
+            <span class="block text-pink-200">DSacred Lekh &amp; Likhawat by</span>
+            <span class="literary-italic-bold text-2xl sm:text-[26px] text-white block leading-tight my-0.5">DharnaSeth</span>
+            <span class="block text-fuchsia-200">SacramentaLekhika</span>
+            <span class="block text-base sm:text-lg mt-1.5 not-italic">🖊️👑🎨🪯💜🪄.</span>
+          </div>
+        </div>
+
+        <!-- Smooth CTA Button -->
+        <div class="relative z-10 mt-6">
+          <button type="button" onclick="closeWelcomeModal()" class="px-7 py-3 rounded-full bg-gradient-to-r from-fuchsia-400 via-pink-400 to-rose-300 hover:from-fuchsia-300 hover:to-pink-300 text-void font-bold italic text-xs sm:text-sm shadow-xl shadow-pink-950/50 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+            Enter DSacred Lekh &amp; Likhawat →
+          </button>
+        </div>
+
       </div>
     </div>
   </div>
@@ -1063,45 +1318,45 @@
     // Excerpt Reader Data
     const excerpts = [
       {
-        tag: "Creative Lekh • Sacred Lekh by Dharna Seth • SacramentaLekhika",
+        tag: "Creative Lekh • DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika",
         title: "“Understanding reflects the depth of a genuine bond”",
-        signature: "Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
+        signature: "DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
         paragraphs: [
-          "“Understanding reflects the depth of a genuine bond” — Sacred Lekh by Dharna Seth, SacramentaLekhika.",
+          "“Understanding reflects the depth of a genuine bond” — DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika.",
           "True connection does not demand constant explanation; it lives in quiet comprehension, patience, and the ability to hear what remains unspoken between two hearts."
         ]
       },
       {
-        tag: "Editorial & Life Philosophy • Sacred Lekh by Dharna Seth • SacramentaLekhika",
+        tag: "Editorial & Life Philosophy • DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika",
         title: "“The grace of life lies in its way of revealing fruitful paths to cherish ahead”",
-        signature: "Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
+        signature: "DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
         paragraphs: [
-          "“The grace of life lies in its way of revealing fruitful paths to cherish ahead” — Sacred Lekh by Dharna Seth, SacramentaLekhika.",
+          "“The grace of life lies in its way of revealing fruitful paths to cherish ahead” — DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika.",
           "Every chapter unfolds with purpose when approached with clarity and gratitude, turning uncertain steps into meaningful milestones worth cherishing."
         ]
       },
       {
-        tag: "SEO & Editorial Reflection • Sacred Lekh by Dharna Seth • SacramentaLekhika",
+        tag: "SEO & Editorial Reflection • DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika",
         title: "“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead”",
-        signature: "Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
+        signature: "DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
         paragraphs: [
-          "“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead” — Sacred Lekh by Dharna Seth, SacramentaLekhika.",
+          "“Accepting the realities of life is a real ability & sacred enough to cherish the coming life ahead” — DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika.",
           "Strength is born the moment we embrace truth without bitterness, allowing acceptance to become the quiet foundation for every blessing yet to arrive."
         ]
       },
       {
-        tag: "Copy & Brand Philosophy • Sacred Lekh by Dharna Seth • SacramentaLekhika",
+        tag: "Copy & Brand Philosophy • DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika",
         title: "“The real luxury is having a heart like magical treasure box filled with qualities like loyalty, empathy, love, devotion & respect for others”",
-        signature: "Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
+        signature: "DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
         paragraphs: [
-          "“The real luxury is having a heart like magical treasure box filled with qualities like loyalty, empathy, love, devotion & respect for others” — Sacred Lekh by Dharna Seth, SacramentaLekhika.",
+          "“The real luxury is having a heart like magical treasure box filled with qualities like loyalty, empathy, love, devotion & respect for others” — DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika.",
           "Beyond material ornaments, timeless richness resides in character—where loyalty, empathy, devotion, and genuine respect define the true measure of a soul."
         ]
       },
       {
         tag: "Branding Ad & Copy Lekh • 4 min read",
         title: "The Quiet Luxury of Heritage Lekh",
-        signature: "Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
+        signature: "DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
         paragraphs: [
           "A founder story and flagship landing page narrative lekh for an artisanal Indian botanical label seeking international resonance.",
           "True luxury never raises its voice—it lingers in the patience of hand-harvested botanicals, ancestral wisdom, and the quiet reverence of lekh passed across generations."
@@ -1110,7 +1365,7 @@
       {
         tag: "SEO Article & Blog Lekh • 6 min read",
         title: "Monsoon Letters from Old Delhi",
-        signature: "Sacred Lekh by Dharna Seth • SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
+        signature: "DSacred Lekh & Likhawat by DharnaSeth SacramentaLekhika 🖊️👑🎨🪯💜🪄🪔✨🧿",
         paragraphs: [
           "A reflective long-form feature tracing memory, rain-washed courtyards, and the enduring intimacy of handwritten correspondence.",
           "When the first monsoon showers touch red sandstone and weathered wooden doors, every folded letter becomes a time capsule holding scent, ink, and unhurried affection."
@@ -1134,6 +1389,54 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
+    // Copyright Certificate & Terms Modal Controls
+    function openCopyrightModal() {
+      const modal = document.getElementById('copyrightModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCopyrightModal() {
+      const modal = document.getElementById('copyrightModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Welcome Pop-up Controls with Smooth Entrance/Exit Transition
+    function openWelcomeModal() {
+      const modal = document.getElementById('welcomeModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          modal.classList.add('is-visible');
+        });
+      });
+    }
+
+    function closeWelcomeModal() {
+      const modal = document.getElementById('welcomeModal');
+      if (!modal) return;
+      modal.classList.remove('is-visible');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openWelcomeModal, 420);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWelcomeModal();
+        closeCopyrightModal();
+        closeReader();
+      }
+    });
 
     // Category Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
